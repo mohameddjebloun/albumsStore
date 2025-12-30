@@ -6,20 +6,17 @@
 # PHP Settings for Large File Uploads
 # ====================================
 
-# Increase maximum upload size to 100MB
-php_value upload_max_filesize 100M
+# NOTE: The following php_value directives often cause 500 errors on shared hosting
+# if PHP is running as FastCGI/CGI instead of an Apache module.
+# We are moving these to a .user.ini file instead.
 
-# Increase maximum POST size to 100MB
-php_value post_max_size 100M
-
-# Increase memory limit for processing large files
-php_value memory_limit 256M
-
-# Increase maximum execution time (5 minutes)
-php_value max_execution_time 300
-
-# Increase maximum input time (5 minutes)
-php_value max_input_time 300
+# <IfModule mod_php.c>
+#     php_value upload_max_filesize 100M
+#     php_value post_max_size 100M
+#     php_value memory_limit 256M
+#     php_value max_execution_time 300
+#     php_value max_input_time 300
+# </IfModule>
 
 # ====================================
 # Security Headers

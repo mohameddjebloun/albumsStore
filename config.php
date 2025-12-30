@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Configuration File
  * 
@@ -45,4 +46,4 @@ define('ALLOWED_MIME_TYPES', [
  * Security Configuration
  */
 define('SESSION_NAME', 'photo_vault_session');
-define('SESSION_LIFETIME', 3600); // 1 hour
+define('SESSION_LIFETIME', 36000);
