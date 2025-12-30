@@ -1,0 +1,89 @@
+# Photo Vault - Root .htaccess
+# 
+# Security settings and upload limits for shared hosting environments.
+
+# ====================================
+# PHP Settings for Large File Uploads
+# ====================================
+
+# Increase maximum upload size to 100MB
+php_value upload_max_filesize 100M
+
+# Increase maximum POST size to 100MB
+php_value post_max_size 100M
+
+# Increase memory limit for processing large files
+php_value memory_limit 256M
+
+# Increase maximum execution time (5 minutes)
+php_value max_execution_time 300
+
+# Increase maximum input time (5 minutes)
+php_value max_input_time 300
+
+# ====================================
+# Security Headers
+# ====================================
+
+<IfModule mod_headers.c>
+    # Prevent MIME-type sniffing
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Enable XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Prevent clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Referrer policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ====================================
+# Additional Security
+# ====================================
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(config\.php|\.htaccess|\.env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block access to hidden files (except .htaccess itself is already protected)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ====================================
+# URL Rewriting (Optional)
+# ====================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect to HTTPS (uncomment if using SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Prevent direct access to PHP files except index.php and view.php
+    # (Uncomment if you want stricter access control)
+    # RewriteCond %{REQUEST_FILENAME} \.php$
+    # RewriteCond %{REQUEST_FILENAME} !index\.php$
+    # RewriteCond %{REQUEST_FILENAME} !view\.php$
+    # RewriteCond %{REQUEST_FILENAME} !upload\.php$
+    # RewriteRule .* - [F,L]
+</IfModule>
