@@ -46,13 +46,11 @@ function handlePostRequest(): void
                 header('Location: index.php?view=login&error=' . urlencode($result['message']));
                 exit;
             }
-            break;
 
         case 'logout':
             logout();
             header('Location: index.php?view=login&message=logged_out');
             exit;
-            break;
     }
 }
 
@@ -336,7 +334,7 @@ $message = $_GET['message'] ?? null;
                                     <a href="index.php?view=album&album=<?php echo urlencode($album['name']); ?>" class="album-link">
                                         <div class="album-thumbnail">
                                             <?php if ($album['thumbnail']): ?>
-                                                <img src="view.php?img=<?php echo urlencode($album['thumbnail']); ?>"
+                                                <img src="view.php?img=<?php echo urlencode($album['thumbnail']); ?>&thumb=1"
                                                     alt="<?php echo e($album['name']); ?>"
                                                     loading="lazy">
                                             <?php else: ?>
@@ -414,7 +412,7 @@ $message = $_GET['message'] ?? null;
                             <?php foreach ($images as $image): ?>
                                 <div class="image-card">
                                     <div class="image-wrapper" onclick="openLightbox('<?php echo e($image['path']); ?>', '<?php echo e($image['name']); ?>')">
-                                        <img src="view.php?img=<?php echo urlencode($image['path']); ?>"
+                                        <img src="view.php?img=<?php echo urlencode($image['path']); ?>&thumb=1"
                                             alt="<?php echo e($image['name']); ?>"
                                             loading="lazy">
                                     </div>
