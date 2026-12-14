@@ -63,7 +63,7 @@ function validateCsrfToken(string $token): bool
 function login(string $password): array
 {
     // Check admin password first (more privileged)
-    if ($password === ADMIN_PASS) {
+    if (password_verify($password, ADMIN_HASH)) {
         // Regenerate session ID to prevent fixation
         session_regenerate_id(true);
 
@@ -78,7 +78,7 @@ function login(string $password): array
     }
 
     // Check viewer password
-    if ($password === VIEWER_PASS) {
+    if (password_verify($password, VIEWER_HASH)) {
         session_regenerate_id(true);
 
         $_SESSION['logged_in'] = true;
@@ -90,6 +90,8 @@ function login(string $password): array
             'role' => 'viewer'
         ];
     }
+
+    sleep(1);
 
     return [
         'success' => false,

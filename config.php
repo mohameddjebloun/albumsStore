@@ -4,7 +4,7 @@
  * Configuration File
  * 
  * Contains application settings and password configuration.
- * IMPORTANT: Change these passwords before deploying to production!
+ * IMPORTANT: Create secrets.php (not committed) before deploying.
  */
 
 // Error reporting (disable in production)
@@ -18,11 +18,13 @@ date_default_timezone_set('UTC');
 /**
  * Authentication Passwords
  * 
- * VIEWER_PASS: Users can only view and download images
- * ADMIN_PASS: Users can view, upload, create albums, and delete content
+ * Password hashes are loaded from secrets.php.
+ * VIEWER_HASH: Users can only view and download images
+ * ADMIN_HASH: Users can view, upload, create albums, and delete content
  */
-define('VIEWER_PASS', 'viewer123');
-define('ADMIN_PASS', 'admin456');
+$secrets = require __DIR__ . '/secrets.php';
+define('VIEWER_HASH', $secrets['viewer_hash']);
+define('ADMIN_HASH', $secrets['admin_hash']);
 
 /**
  * Application Paths

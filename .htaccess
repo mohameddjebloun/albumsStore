@@ -44,7 +44,7 @@
 Options -Indexes
 
 # Protect sensitive files
-<FilesMatch "^(config\.php|\.htaccess|\.env)$">
+<FilesMatch "^(config\.php|secrets\.php|\.htaccess|\.env)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

@@ -1,1 +1,3 @@
-/albums
+/albums/*
+!/albums/.htaccess
+/secrets.php
